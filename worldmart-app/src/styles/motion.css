@@ -1,0 +1,350 @@
+/* ============================================================
+   WorldMart Motion & UI Animation System
+   Aligned with animation.md:
+   - Restrained, business-first, 120–240ms timings
+   - Opacity & transform only; never obscures monetary values
+   - Full prefers-reduced-motion: reduce support
+   ============================================================ */
+
+/* ── Page progress bar (top-of-screen loading indicator) ── */
+.wm-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  height: 2px;
+  background: var(--color-green);
+  animation: wm-progress 600ms var(--ease-out) forwards;
+  transform-origin: left center;
+}
+@keyframes wm-progress {
+  from { transform: scaleX(0); opacity: 1; }
+  80%  { transform: scaleX(0.9); opacity: 1; }
+  to   { transform: scaleX(1); opacity: 0; }
+}
+
+/* ── Route / view transition (150ms ease-out) ── */
+/* Used via key={pathname} on portal-content wrapper */
+.wm-route-enter {
+  animation: wm-fade-up 150ms var(--ease-out) both;
+}
+
+@keyframes wm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Alerts, inline feedback, status banners (180ms) ── */
+.auth-success-box,
+.auth-error-summary {
+  animation: wm-alert-in 180ms var(--ease-out) both;
+}
+
+@keyframes wm-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Modal backdrop & dialog (180–220ms) ── */
+.wm-modal-backdrop {
+  animation: wm-fade-in 180ms var(--ease-out) both;
+}
+
+@keyframes wm-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── KPI card & interactive card hover (<= 2px lift) ── */
+.kpi-card.card-hover {
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+.kpi-card.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(47, 128, 104, 0.35);
+}
+
+/* ── Table row & button press micro-feedback ── */
+.wm-table tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ── Vertical Timeline / Stepper (Orders, Shipments, Docs, Audit) ── */
+.wm-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 22px;
+}
+.wm-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.wm-timeline-step {
+  position: relative;
+  padding: 10px 14px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              background-color var(--duration-base) var(--ease-out);
+  animation: wm-fade-up 180ms var(--ease-out) both;
+}
+
+.wm-timeline-step::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-muted);
+}
+
+.wm-timeline-step.is-latest {
+  border-color: rgba(47, 128, 104, 0.45);
+  background: var(--color-green-soft);
+}
+.wm-timeline-step.is-latest::before {
+  background: var(--color-green);
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px rgba(47, 128, 104, 0.2);
+}
+
+.wm-timeline-step.is-issue {
+  border-color: rgba(192, 57, 43, 0.45);
+}
+.wm-timeline-step.is-issue::before {
+  background: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* ── Subtle live-status ring for active/unread dot ── */
+.status-dot-pulse {
+  position: relative;
+}
+.status-dot-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-green);
+  opacity: 0;
+  animation: wm-ring 2.2s var(--ease-out) infinite;
+}
+@keyframes wm-ring {
+  0%   { transform: scale(0.8); opacity: 0.7; }
+  80%  { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* ── Skeleton shimmer loading effect ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-soft) 25%,
+    var(--color-border) 50%,
+    var(--color-surface-soft) 75%
+  );
+  background-size: 200% 100%;
+  animation: wm-shimmer 1.4s var(--ease-out) infinite;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+@keyframes wm-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Staggered list entry for tables & card lists ── */
+/* Apply .wm-list-enter to <tbody> or card container. Children get delay. */
+.wm-list-enter > * {
+  animation: wm-fade-up 180ms var(--ease-out) both;
+}
+.wm-list-enter > *:nth-child(1)  { animation-delay:   0ms; }
+.wm-list-enter > *:nth-child(2)  { animation-delay:  40ms; }
+.wm-list-enter > *:nth-child(3)  { animation-delay:  80ms; }
+.wm-list-enter > *:nth-child(4)  { animation-delay: 120ms; }
+.wm-list-enter > *:nth-child(5)  { animation-delay: 160ms; }
+.wm-list-enter > *:nth-child(6)  { animation-delay: 200ms; }
+.wm-list-enter > *:nth-child(n+7){ animation-delay: 240ms; }
+
+/* ── Notification badge bounce (unread count) ── */
+.notif-badge {
+  animation: wm-badge-pop 300ms var(--ease-out) both;
+}
+@keyframes wm-badge-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Success checkmark / confirmation flash ── */
+.wm-confirm-flash {
+  animation: wm-confirm 400ms var(--ease-out) both;
+}
+@keyframes wm-confirm {
+  0%   { transform: scale(0.8) rotate(-8deg); opacity: 0; }
+  50%  { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── Tooltip fade-in ── */
+.wm-tooltip {
+  position: relative;
+}
+.wm-tooltip-content {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-navy);
+  color: var(--color-inverse);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: wm-tooltip-show 140ms var(--ease-out) forwards;
+  z-index: 200;
+}
+.wm-tooltip-content::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--color-navy);
+}
+@keyframes wm-tooltip-show {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Focus ring animation (keyboard nav) ── */
+:focus-visible {
+  animation: wm-focus-ring 200ms var(--ease-out);
+}
+@keyframes wm-focus-ring {
+  from { outline-offset: 6px; }
+  to   { outline-offset: 2px; }
+}
+
+/* ── Portal sidebar nav link slide ── */
+.portal-nav-link {
+  transition: background var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              border-left-color var(--duration-fast) var(--ease-out),
+              padding-left var(--duration-fast) var(--ease-out);
+}
+.portal-nav-link.active,
+.portal-nav-link:hover {
+  padding-left: calc(var(--space-5) + 2px);
+}
+
+/* ── KPI value count-up shimmer (purely visual cue, no JS) ── */
+.kpi-value {
+  display: inline-block;
+  animation: wm-value-in 240ms var(--ease-out) both;
+}
+@keyframes wm-value-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Chip / badge appear ── */
+.status-badge,
+.entity-chip {
+  transition: background var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+/* ── Card link hover (product cards, supplier cards) ── */
+.wm-card-link {
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+.wm-card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ── Empty state fade-in ── */
+.empty-state {
+  animation: wm-fade-up 240ms var(--ease-out) both;
+}
+
+/* ── Inline expandable section (accordion-like) ── */
+.wm-expand {
+  overflow: hidden;
+  transition: max-height var(--duration-slow) var(--ease-out),
+              opacity var(--duration-slow) var(--ease-out);
+}
+.wm-expand[aria-hidden="true"]  { max-height: 0; opacity: 0; }
+.wm-expand[aria-hidden="false"] { max-height: 2000px; opacity: 1; }
+
+/* ── Respect reduced motion everywhere ── */
+@media (prefers-reduced-motion: reduce) {
+  .wm-route-enter,
+  .auth-success-box,
+  .auth-error-summary,
+  .wm-modal-backdrop,
+  .wm-timeline-step,
+  .wm-list-enter > *,
+  .wm-progress-bar,
+  .notif-badge,
+  .wm-confirm-flash,
+  .kpi-value,
+  .empty-state,
+  .status-dot-pulse::after {
+    animation: none !important;
+    animation-delay: 0ms !important;
+  }
+  .kpi-card.card-hover:hover,
+  .btn:active:not(:disabled),
+  .wm-card-link:hover,
+  .btn-primary:hover {
+    transform: none !important;
+  }
+  .status-dot-pulse::after {
+    display: none;
+  }
+  .wm-expand {
+    transition: none !important;
+  }
+  .portal-nav-link.active,
+  .portal-nav-link:hover {
+    padding-left: var(--space-5);
+  }
+}
+

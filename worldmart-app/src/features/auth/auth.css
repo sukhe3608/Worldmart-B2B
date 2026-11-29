@@ -1,0 +1,183 @@
+/* ============================================================
+   WorldMart Auth & Account Shared Styles (Phase 2)
+   ============================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-page);
+}
+
+.auth-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 var(--gutter);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.auth-logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.9px;
+  color: var(--color-heading);
+  text-decoration: none;
+}
+.auth-logo b { color: var(--color-green); }
+.auth-logo:hover { text-decoration: none; }
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-8) var(--gutter);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
+}
+
+.auth-card h1 {
+  font-size: var(--text-xl);
+  margin: 0 0 var(--space-1);
+}
+.auth-sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin: 0 0 var(--space-5);
+}
+
+.role-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+.role-radio-option {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+.role-radio-option:hover {
+  border-color: var(--color-green);
+}
+.role-radio-option.selected {
+  border-color: var(--color-green);
+  background: var(--color-green-soft);
+}
+.role-radio-option input {
+  margin-right: 6px;
+}
+
+.auth-error-summary {
+  background: #FDECEA;
+  border: 1px solid #F5C2C0;
+  color: #8A1F17;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+[data-theme="dark"] .auth-error-summary {
+  background: #3A1D1B;
+  border-color: #6B2D28;
+  color: #F7C1BC;
+}
+
+.auth-success-box {
+  background: var(--color-green-soft);
+  border: 1px solid rgba(47, 128, 104, 0.3);
+  color: var(--color-body);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Account Shell ── */
+.account-subnav {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.account-subnav-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  overflow-x: auto;
+}
+.account-tab {
+  padding: 13px 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.account-tab:hover {
+  color: var(--color-green);
+  text-decoration: none;
+}
+.account-tab.active {
+  color: var(--color-green);
+  border-bottom-color: var(--color-green);
+  font-weight: 700;
+}
+
+.account-container {
+  max-width: var(--max-width);
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-soft);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-green);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .auth-header { padding-inline: 14px; }
+  .auth-main { padding: var(--space-5) 14px; }
+  .auth-card { padding: var(--space-4); }
+  .account-subnav-inner { padding-inline: 14px; gap: var(--space-4); }
+  .account-container { padding: var(--space-4) 14px; }
+  .role-radio-grid { grid-template-columns: 1fr; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
+

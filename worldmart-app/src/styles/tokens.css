@@ -1,0 +1,124 @@
+/* ============================================================
+   WorldMart Design Tokens
+   Source: design.md prototype tokens
+   Usage: var(--token-name)
+   ============================================================ */
+
+:root {
+  /* ── Canvas & Surfaces ── */
+  --color-page:        #F5F3EE;
+  --color-surface:     #FFFEFB;
+  --color-surface-soft:#EEF0EB;
+
+  /* ── Text ── */
+  --color-heading:     #1F344A;
+  --color-body:        #273747;
+  --color-muted:       #566370;
+  --color-inverse:     #FFFFFF;
+
+  /* ── Brand: Navy ── */
+  --color-navy:        #1F344A;
+  --color-navy-2:      #304B63;
+
+  /* ── Brand: Green (Primary action) ── */
+  --color-green:       #256B56;
+  --color-green-soft:  #E7F0EA;
+  --color-green-hover: #1C5443;
+  --color-btn-text:    #FFFFFF;
+
+  /* ── Brand: Brass (Accent, restrained) ── */
+  --color-brass:       #B18A52;
+
+  /* ── Borders & Shadows ── */
+  --color-border:      #E4E6E2;
+  --shadow-card:       0 4px 15px rgba(20, 43, 69, 0.035);
+  --shadow-elevated:   0 14px 38px rgba(31, 52, 74, 0.09);
+
+  /* ── Status colors ── */
+  --color-success:     #2F8068;
+  --color-warning:     #B18A52;
+  --color-error:       #C0392B;
+  --color-info:        #2F6BA8;
+
+  /* ── Hero ── */
+  --color-hero-bg:     #1F344A;
+  --color-hero-text:   #DDE6EC;
+
+  /* ── Focus ── */
+  --color-focus:       #2F8068;
+  --focus-ring:        0 0 0 3px rgba(47, 128, 104, 0.3);
+
+  /* ── Typography ── */
+  --font-sans:         'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs:           11px;
+  --text-sm:           12px;
+  --text-base:         14px;
+  --text-md:           16px;
+  --text-lg:           18px;
+  --text-xl:           22px;
+  --text-2xl:          28px;
+  --text-hero:         36px;
+  --line-height:       1.5;
+
+  /* ── Spacing ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radii ── */
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-full: 9999px;
+
+  /* ── Layout ── */
+  --max-width:    1280px;
+  --gutter:       24px;
+
+  /* ── Motion (animation.md) ── */
+  --duration-fast:   120ms;
+  --duration-base:   160ms;
+  --duration-slow:   220ms;
+  --duration-drawer: 240ms;
+  --ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in:     cubic-bezier(0.4, 0.0, 1, 1);
+}
+
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --color-page:        #111A22;
+  --color-surface:     #1B2833;
+  --color-surface-soft:#25343D;
+
+  --color-heading:     #E6EDF1;
+  --color-body:        #E4EBEF;
+  --color-muted:       #A1AFB9;
+  --color-inverse:     #1F344A;
+
+  --color-navy:        #E6EDF1;
+  --color-navy-2:      #C7D4DC;
+
+  --color-green:       #75B69A;
+  --color-green-soft:  #263B35;
+  --color-green-hover: #9ed0b8;
+  --color-btn-text:    #0F1A22;
+
+  --color-brass:       #D0AD76;
+
+  --color-border:      #34434D;
+  --shadow-card:       0 4px 15px rgba(0, 0, 0, 0.2);
+  --shadow-elevated:   0 14px 38px rgba(0, 0, 0, 0.28);
+
+  --color-hero-bg:     #172635;
+  --color-hero-text:   #DFE8EC;
+
+  --focus-ring:        0 0 0 3px rgba(117, 182, 154, 0.4);
+}
+

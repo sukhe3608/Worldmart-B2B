@@ -1,25 +1,29 @@
 import { useState, useEffect, useRef, type FormEvent, type ReactNode } from 'react'
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTheme } from '@/app/ThemeProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { MenuIcon, SunIcon, MoonIcon, SearchIcon, CartIcon } from '@/components/Icons'
+import LanguageToggle from '@/components/LanguageToggle'
 import './layouts.css'
 
 const NAV_ITEMS = [
-  { to: '/buyer', label: 'Shop Products', end: true },
-  { to: '/products', label: 'All Categories' },
-  { to: '/buyer/rfqs', label: 'My RFQs' },
-  { to: '/buyer/quotations', label: 'Quotations' },
-  { to: '/buyer/purchase-orders', label: 'Purchase Orders' },
-  { to: '/buyer/orders', label: 'Orders' },
-  { to: '/buyer/payments', label: 'Payments' },
+  { to: '/buyer', key: 'buyer.shop' as const, end: true },
+  { to: '/products', key: 'buyer.categories' as const },
+  { to: '/buyer/rfqs', key: 'buyer.rfqs' as const },
+  { to: '/buyer/quotations', key: 'buyer.quotations' as const },
+  { to: '/buyer/purchase-orders', key: 'buyer.po' as const },
+  { to: '/buyer/orders', key: 'buyer.orders' as const },
+  { to: '/buyer/payments', key: 'buyer.payments' as const },
+  { to: '/buyer/chat', key: 'buyer.messages' as const },
 ]
 
 export default function BuyerLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { theme, toggle } = useTheme()
+  const { t } = useLanguage()
   const { currentUser, currentRole, signOut } = useDemoAuth()
   const { resetDemoFixtures, cart } = useMockStore()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -102,14 +106,15 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
           </form>
 
           <div className="buyer-header-actions">
+            <LanguageToggle />
             <Link to="/buyer/cart" className="btn btn-secondary btn-sm buyer-cart-btn" aria-label={`Shopping cart (${cart.length} items)`}>
               <CartIcon size={15} />
-              <span className="buyer-action-label">Cart</span>
+              <span className="buyer-action-label">{t('nav.cart')}</span>
               <span className="buyer-cart-count">{cart.length}</span>
             </Link>
 
             <Link to="/account" className="btn btn-ghost btn-sm buyer-account-link">
-              Account
+              {t('nav.account')}
             </Link>
 
             <button
@@ -120,11 +125,11 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {theme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-              <span className="buyer-action-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              <span className="buyer-action-label">{theme === 'dark' ? t('nav.light') : t('nav.dark')}</span>
             </button>
 
             <Link to="/" className="btn btn-ghost btn-sm" onClick={signOut}>
-              Exit
+              {t('nav.exit')}
             </Link>
           </div>
         </div>
@@ -145,7 +150,7 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
                   className={({ isActive }) => `buyer-nav-link${isActive ? ' active' : ''}`}
                   onClick={() => setMobileNavOpen(false)}
                 >
-                  {item.label}
+                  {t(item.key)}
                 </NavLink>
               ))}
             </div>

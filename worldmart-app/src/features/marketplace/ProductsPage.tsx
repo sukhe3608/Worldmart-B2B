@@ -8,6 +8,7 @@ import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { formatINR } from '@/fixtures/seed'
 import PublicNav from '@/components/PublicNav'
+import PublicFooter from '@/components/PublicFooter'
 import { ProductArtwork } from '@/components/Icons'
 import { EmptyState } from '@/components/PortalUI'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
@@ -194,6 +195,7 @@ export default function ProductsPage() {
           </div>
         )}
       </div>
+      <PublicFooter />
     </div>
   )
 }

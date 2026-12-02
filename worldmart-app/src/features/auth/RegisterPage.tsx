@@ -8,6 +8,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTheme } from '@/app/ThemeProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { SunIcon, MoonIcon, ArrowRightIcon } from '@/components/Icons'
+import LanguageToggle from '@/components/LanguageToggle'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import './auth.css'
 
@@ -126,6 +127,7 @@ export default function RegisterPage() {
       <header className="auth-header">
         <Link to="/" className="auth-logo">World<b>Mart</b></Link>
         <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+          <LanguageToggle />
           <button
             type="button"
             className="btn btn-secondary btn-sm"

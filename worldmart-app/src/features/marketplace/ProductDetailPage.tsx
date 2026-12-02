@@ -7,6 +7,7 @@ import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { formatINR } from '@/fixtures/seed'
 import PublicNav from '@/components/PublicNav'
+import PublicFooter from '@/components/PublicFooter'
 import { ProductArtwork } from '@/components/Icons'
 import { EmptyState, StatusBadge } from '@/components/PortalUI'
 
@@ -24,6 +25,7 @@ export default function ProductDetailPage() {
   const product = products.find(p => p.id === id)
   const [qty, setQty] = useState(product?.moq ?? 1)
   const [added, setAdded] = useState(false)
+  const [activeTab, setActiveTab] = useState<'specs' | 'pricing' | 'shipping'>('specs')
 
   if (!product) {
     return (
@@ -91,7 +93,7 @@ export default function ProductDetailPage() {
           </div>
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-6)', marginTop: 'var(--space-4)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(270px, 100%), 1fr))', gap: 'var(--space-6)', marginTop: 'var(--space-4)' }}>
           {/* Visual */}
           <div className="card" style={{ padding: 'var(--space-6)', display: 'grid', placeItems: 'center', minHeight: 300, background: 'var(--color-surface-soft)' }}>
             <ProductArtwork categoryId={product.categoryId} />
@@ -163,7 +165,63 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Product Detail Tabs: Specifications / MOQ & Pricing / Shipping */}
+        <section className="card" style={{ padding: 'var(--space-5)', marginTop: 'var(--space-5)' }} aria-label="Product specifications and trade terms">
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderBottom: '1px solid var(--color-border)', paddingBottom: 'var(--space-3)', marginBottom: 'var(--space-4)' }} role="tablist">
+            {([
+              { key: 'specs', label: 'Specifications' },
+              { key: 'pricing', label: 'MOQ & Bulk Pricing' },
+              { key: 'shipping', label: 'Shipping & Dispatch' },
+            ] as const).map(t => (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === t.key}
+                className={`btn btn-sm ${activeTab === t.key ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setActiveTab(t.key)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === 'specs' && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-3)', fontSize: 'var(--text-sm)' }}>
+              <div><strong>Category:</strong> {catName}</div>
+              <div><strong>SKU:</strong> <code>{product.sku}</code></div>
+              <div><strong>Brand:</strong> {product.brand ?? 'Standard Industrial'}</div>
+              <div><strong>Unit of Measure:</strong> {product.unit}</div>
+            </div>
+          )}
+
+          {activeTab === 'pricing' && (
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-body)' }}>
+              <p style={{ margin: '0 0 8px' }}>
+                <strong>Minimum Order Quantity (MOQ):</strong> {product.moq} {product.unit}
+              </p>
+              <p style={{ margin: 0, color: 'var(--color-muted)' }}>
+                {product.priceType === 'fixed' && product.price
+                  ? `Listed unit rate is ${formatINR(product.price)} / ${product.unit}. For larger bulk volumes, use Request Quotation to negotiate custom rates.`
+                  : 'This item uses custom RFQ pricing. Request a quotation with your required volume and delivery city.'}
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'shipping' && (
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-body)' }}>
+              <p style={{ margin: '0 0 8px' }}>
+                <strong>Dispatch Hub:</strong> {product.dispatchLocation} · <strong>Estimated Dispatch:</strong> {product.dispatchDays} business days
+              </p>
+              <p style={{ margin: 0, color: 'var(--color-muted)' }}>
+                Available ready stock: {product.stockQty.toLocaleString('en-IN')} {product.unit}. Pan-India B2B freight and courier partner coordination supported.
+              </p>
+            </div>
+          )}
+        </section>
       </div>
+      <PublicFooter />
     </div>
   )
 }

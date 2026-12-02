@@ -4,8 +4,8 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useMockStore } from '@/app/MockStoreProvider'
-import { formatINR } from '@/fixtures/seed'
 import { PageHeader, StatusBadge, EntityChip, EmptyState, ConfirmDialog } from '@/components/PortalUI'
+import InvoiceSheet from '@/components/InvoiceSheet'
 
 export default function PODetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -26,7 +26,6 @@ export default function PODetailPage() {
 
   const linkedOrder = orders.find(o => o.poId === po.id)
   const effectiveStatus = cancelled ? 'cancelled' : po.status
-  const total = po.lineItems.reduce((s, li) => s + li.qty * li.unitPrice, 0)
 
   return (
     <div>
@@ -50,27 +49,40 @@ export default function PODetailPage() {
         }
       />
 
-      <div className="card" style={{ padding: 'var(--space-6)', maxWidth: 820 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-4)', flexWrap: 'wrap', gap: 10 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', maxWidth: 960 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <StatusBadge status={effectiveStatus} tone={effectiveStatus === 'acknowledged' ? 'green' : effectiveStatus === 'cancelled' ? 'error' : 'brass'} />
             {po.quotationId && <EntityChip id={po.quotationId} label="Quote" to={`/buyer/quotations/${po.quotationId}`} />}
             {linkedOrder && <EntityChip id={linkedOrder.id} label="Order" to={`/buyer/orders/${linkedOrder.id}`} />}
           </div>
-          <strong style={{ fontSize: 'var(--text-lg)', color: 'var(--color-green)' }}>{formatINR(total)}</strong>
+          {effectiveStatus === 'sent' && (
+            <button type="button" className="btn btn-danger btn-sm" onClick={() => setCancelOpen(true)}>
+              Cancel PO (if permitted)
+            </button>
+          )}
         </div>
 
-        <div style={{ fontSize: 'var(--text-sm)', display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 'var(--space-4)' }}>
-          <div><strong>Delivery Address:</strong> {po.deliveryAddress}</div>
-          {po.paymentTerms && <div><strong>Payment Terms:</strong> {po.paymentTerms}</div>}
-          {po.notes && <div><strong>Notes:</strong> {po.notes}</div>}
-        </div>
-
-        {effectiveStatus === 'sent' && (
-          <button type="button" className="btn btn-danger btn-sm" onClick={() => setCancelOpen(true)}>
-            Cancel PO (if permitted)
-          </button>
-        )}
+        <InvoiceSheet
+          docTitle="Purchase Order"
+          docNumber={po.id}
+          dateIso={po.createdAt}
+          statusLabel={effectiveStatus}
+          seller={{
+            name: 'PolyTech Polymers India',
+            address: 'GIDC Industrial Estate, Surat, Gujarat',
+            gstin: '24AABCP1234F1Z5',
+            state: '24 - Gujarat',
+          }}
+          buyer={{
+            name: 'Apex Packaging Pvt Ltd (Demo Buyer)',
+            address: po.deliveryAddress,
+          }}
+          lineItems={po.lineItems}
+          referenceLabel={po.quotationId}
+          paymentTerms={po.paymentTerms}
+          notes={po.notes}
+        />
       </div>
 
       <ConfirmDialog

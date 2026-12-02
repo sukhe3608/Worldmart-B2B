@@ -198,6 +198,64 @@ export function CategoryIcon({ categoryId, size = 18 }: { categoryId: string; si
 // ── Abstract B2B Product Vector Artwork ─────────────────────
 export function ProductArtwork({ categoryId }: { categoryId: string }) {
   switch (categoryId) {
+    case 'CAT-01': // Industrial Machinery
+      return (
+        <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>
+          <rect x="26" y="76" width="128" height="32" rx="6" fill="#4f6474" />
+          <rect x="38" y="34" width="52" height="42" rx="5" fill="#7c909d" />
+          <circle cx="64" cy="55" r="12" fill="#256B56" />
+          <circle cx="64" cy="55" r="5" fill="#e9f2ed" />
+          <rect x="98" y="48" width="44" height="28" rx="4" fill="#9fb0ba" />
+          <rect x="44" y="22" width="38" height="12" rx="3" fill="#324859" />
+        </svg>
+      )
+    case 'CAT-05': // Textiles & Apparel
+      return (
+        <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>
+          <rect x="34" y="32" width="76" height="66" rx="14" fill="#4f6980" />
+          <ellipse cx="110" cy="65" rx="18" ry="33" fill="#7fa2b8" />
+          <ellipse cx="110" cy="65" rx="7" ry="14" fill="#213547" />
+          <path d="M52 32v66M74 32v66" stroke="#d9e5ec" strokeWidth="2.5" strokeDasharray="5 4" />
+          <rect x="132" y="42" width="18" height="54" rx="4" fill="#B18A52" />
+        </svg>
+      )
+    case 'CAT-06': // Food & Agriculture
+      return (
+        <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>
+          <path d="M46 44c0-8 10-14 44-14s44 6 44 14l8 54c0 8-14 14-52 14s-52-6-52-14z" fill="#b9935b" />
+          <path d="M68 30c4-10 40-10 44 0" fill="#8d6b3d" />
+          <path d="M90 52v38M90 66c-9 0-14-6-14-12 7 0 14 4 14 12zm0 10c9 0 14-6 14-12-7 0-14 4-14 12z" stroke="#f8efe2" strokeWidth="3" fill="none" strokeLinecap="round" />
+        </svg>
+      )
+    case 'CAT-07': // Medical & Healthcare
+      return (
+        <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>
+          <rect x="36" y="32" width="108" height="74" rx="10" fill="#dce9e4" stroke="#5c7b72" strokeWidth="3" />
+          <path d="M72 32v-8a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v8" stroke="#5c7b72" strokeWidth="4" fill="none" />
+          <rect x="82" y="50" width="16" height="38" rx="3" fill="#256B56" />
+          <rect x="71" y="61" width="38" height="16" rx="3" fill="#256B56" />
+        </svg>
+      )
+    case 'CAT-08': // Home & Furniture
+      return (
+        <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>
+          <rect x="44" y="32" width="92" height="34" rx="8" fill="#5e7688" />
+          <rect x="34" y="56" width="112" height="24" rx="6" fill="#7c95a6" />
+          <path d="M48 80v24M132 80v24" stroke="#3b4f5e" strokeWidth="6" strokeLinecap="round" />
+        </svg>
+      )
+    case 'CAT-10': // Automotive Parts
+      return (
+        <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>
+          <circle cx="90" cy="65" r="40" fill="#5e7180" />
+          <circle cx="90" cy="65" r="24" fill="#9fb0ba" />
+          <circle cx="90" cy="65" r="9" fill="#1F344A" />
+          <circle cx="90" cy="36" r="3" fill="#e9eef2" />
+          <circle cx="90" cy="94" r="3" fill="#e9eef2" />
+          <circle cx="61" cy="65" r="3" fill="#e9eef2" />
+          <circle cx="119" cy="65" r="3" fill="#e9eef2" />
+        </svg>
+      )
     case 'CAT-09': // HDPE Granules / Chemicals
       return (
         <svg viewBox="0 0 180 130" aria-hidden="true" style={{ width: '88%', height: '88%' }}>

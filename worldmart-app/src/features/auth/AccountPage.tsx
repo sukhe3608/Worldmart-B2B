@@ -69,7 +69,7 @@ export default function AccountPage() {
       title="My Account"
       subtitle={`Signed in as ${user.name} (${currentRole?.toUpperCase()})`}
     >
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 'var(--space-5)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--space-5)' }}>
         <section className="card" style={{ padding: 'var(--space-5)' }}>
           <h2 style={{ fontSize: 'var(--text-md)', marginBottom: 'var(--space-2)' }}>Account Details</h2>
           <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginBottom: 'var(--space-4)' }}>

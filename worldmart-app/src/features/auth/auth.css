@@ -172,7 +172,13 @@
 
 /* ── Responsive ── */
 @media (max-width: 700px) {
-  .auth-header { padding-inline: 14px; }
+  .auth-header {
+    padding: 8px 14px;
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .auth-main { padding: var(--space-5) 14px; }
   .auth-card { padding: var(--space-4); }
   .account-subnav-inner { padding-inline: 14px; gap: var(--space-4); }

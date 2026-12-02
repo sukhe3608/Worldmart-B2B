@@ -4,8 +4,10 @@
 import type { ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTheme } from '@/app/ThemeProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { SunIcon, MoonIcon } from '@/components/Icons'
+import LanguageToggle from '@/components/LanguageToggle'
 import './auth.css'
 
 interface Props {
@@ -17,6 +19,7 @@ interface Props {
 export default function AccountShell({ title, subtitle, children }: Props) {
   const { pathname } = useLocation()
   const { theme, toggle } = useTheme()
+  const { t } = useLanguage()
   const { currentUser, currentRole, notifications } = useDemoAuth()
   const unreadCount = notifications.filter(n => !n.read).length
   const needsSellerKyc = currentRole === 'seller' || currentRole === 'both'
@@ -38,9 +41,10 @@ export default function AccountShell({ title, subtitle, children }: Props) {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+          <LanguageToggle />
           {!currentUser && (
             <Link to="/register" className="btn btn-primary btn-sm">
-              Sign In / Register
+              {t('nav.signIn')}
             </Link>
           )}
           <button

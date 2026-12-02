@@ -4,6 +4,7 @@
 // ============================================================
 import { Link } from 'react-router-dom'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { formatINR } from '@/fixtures/seed'
 import { PageHeader, EntityChip, StatusBadge } from '@/components/PortalUI'
@@ -11,6 +12,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 export default function SellerDashboard() {
   useDocumentTitle('Seller Dashboard')
+  const { t } = useLanguage()
   const { currentUser, notifications } = useDemoAuth()
   const {
     wallet, products, leads, purchasedLeads,
@@ -28,11 +30,11 @@ export default function SellerDashboard() {
     <div>
       <PageHeader
         title={`Good day, ${firstName}`}
-        subtitle="Overview of your wallet, buying leads, active orders, and recent sales."
+        subtitle={t('sd.subtitle')}
         actions={
           <>
-            <Link to="/seller/inventory/new" className="btn btn-secondary btn-sm">+ Add product</Link>
-            <Link to="/seller/leads" className="btn btn-primary btn-sm">Browse leads</Link>
+            <Link to="/seller/inventory/new" className="btn btn-secondary btn-sm">{t('sd.addProduct')}</Link>
+            <Link to="/seller/leads" className="btn btn-primary btn-sm">{t('sd.browseLeads')}</Link>
           </>
         }
       />
@@ -41,7 +43,7 @@ export default function SellerDashboard() {
       <div className="kpi-grid wm-list-enter">
         <Link to="/seller/wallet" style={{ textDecoration: 'none' }}>
           <div className="kpi-card card-hover">
-            <div className="kpi-label">Wallet Balance</div>
+            <div className="kpi-label">{t('sd.walletBalance')}</div>
             <div className="kpi-value" style={{ color: 'var(--color-green)' }}>{formatINR(wallet.balance)}</div>
             <div className="kpi-sub">Min. threshold {formatINR(wallet.thresholdAmount)} (illustrative)</div>
           </div>
@@ -88,6 +90,30 @@ export default function SellerDashboard() {
         </Link>
       </div>
 
+      {/* Lead-to-Sale Funnel Strip */}
+      <section className="card" style={{ padding: 'var(--space-5)', marginBottom: 'var(--space-5)' }} aria-label="Sourcing conversion funnel">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)', flexWrap: 'wrap', gap: 8 }}>
+          <h2 style={{ fontSize: 'var(--text-md)', margin: 0 }}>Lead-to-Sale Pipeline (Demo)</h2>
+          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>Traceable from claimed lead to confirmed sale</span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 'var(--space-3)' }}>
+          {[
+            { label: 'Leads Claimed', count: purchasedLeads.length, color: 'var(--color-brass)', pct: 100 },
+            { label: 'Quotations Sent', count: quotations.length, color: 'var(--color-navy)', pct: Math.min(100, Math.max(20, quotations.length * 40)) },
+            { label: 'Orders Confirmed', count: orders.length, color: 'var(--color-info)', pct: Math.min(100, Math.max(20, orders.length * 40)) },
+            { label: 'Confirmed Sales', count: sales.length, color: 'var(--color-green)', pct: Math.min(100, Math.max(20, sales.length * 40)) },
+          ].map(step => (
+            <div key={step.label} style={{ padding: 'var(--space-3)', background: 'var(--color-surface-soft)', borderRadius: 'var(--radius-md)' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontWeight: 700 }}>{step.label}</div>
+              <div style={{ fontSize: 'var(--text-xl)', fontWeight: 900, color: 'var(--color-heading)', margin: '2px 0 6px' }}>{step.count}</div>
+              <div style={{ height: 5, borderRadius: 999, background: 'var(--color-border)', overflow: 'hidden' }}>
+                <div style={{ width: `${step.pct}%`, height: '100%', background: step.color, borderRadius: 999 }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Quick Shortcuts */}
       <div className="card" style={{ padding: 'var(--space-5)', marginBottom: 'var(--space-5)' }}>
         <h2 style={{ fontSize: 'var(--text-md)', marginBottom: 'var(--space-3)' }}>Quick actions</h2>
@@ -102,7 +128,7 @@ export default function SellerDashboard() {
       </div>
 
       {/* Purchased Leads Summary (LD-1001 trace) + Recent Sales */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-5)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--space-5)' }}>
         <section className="card" style={{ padding: 'var(--space-5)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)' }}>
             <h2 style={{ fontSize: 'var(--text-md)', margin: 0 }}>Purchased Lead Activity</h2>

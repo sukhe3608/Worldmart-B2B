@@ -1,21 +1,24 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '@/app/ThemeProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { MenuIcon, SunIcon, MoonIcon } from '@/components/Icons'
+import LanguageToggle from '@/components/LanguageToggle'
 import './layouts.css'
 
 const NAV_ITEMS = [
-  { to: '/admin', label: 'Dashboard', end: true },
-  { to: '/admin/verifications', label: 'Verifications' },
-  { to: '/admin/categories', label: 'Categories' },
-  { to: '/admin/leads', label: 'Lead Distribution' },
+  { to: '/admin', key: 'admin.dashboard' as const, end: true },
+  { to: '/admin/verifications', key: 'admin.verifications' as const },
+  { to: '/admin/categories', key: 'admin.categories' as const },
+  { to: '/admin/leads', key: 'admin.leads' as const },
 ]
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const { theme, toggle } = useTheme()
+  const { t } = useLanguage()
   const { currentUser, currentRole, signInOwnerAdmin, signOut } = useDemoAuth()
   const { resetDemoFixtures } = useMockStore()
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -73,7 +76,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               className={({ isActive }) => `portal-nav-link${isActive ? ' active' : ''}`}
               onClick={() => setSidebarOpen(false)}
             >
-              {item.label}
+              {t(item.key)}
             </NavLink>
           ))}
         </div>
@@ -103,7 +106,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             </span>
           </div>
           <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
-            <Link to="/account" className="btn btn-ghost btn-sm">Account</Link>
+            <LanguageToggle />
+            <Link to="/account" className="btn btn-ghost btn-sm">{t('nav.account')}</Link>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
@@ -112,9 +116,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {theme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              <span>{theme === 'dark' ? t('nav.light') : t('nav.dark')}</span>
             </button>
-            <Link to="/" className="btn btn-ghost btn-sm" onClick={signOut}>Exit</Link>
+            <Link to="/" className="btn btn-ghost btn-sm" onClick={signOut}>{t('nav.exit')}</Link>
           </div>
         </header>
         <main id="portal-content" className="portal-content">

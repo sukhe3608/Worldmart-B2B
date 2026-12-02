@@ -12,6 +12,7 @@ import {
   ChevronRightIcon,
   ProductArtwork,
 } from '@/components/Icons'
+import './ad-banner.css'
 
 export interface EcommerceSlide {
   id: string

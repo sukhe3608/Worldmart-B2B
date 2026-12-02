@@ -90,8 +90,8 @@ const router = createBrowserRouter([
       { path: 'purchases', element: lazy_(() => import('@/features/seller/purchases/PurchasesPage')) },
       { path: 'purchases/new', element: lazy_(() => import('@/features/seller/purchases/PurchasesNewPage')) },
       { path: 'purchases/:id', element: lazy_(() => import('@/features/seller/purchases/PurchaseDetailPage')) },
-      { path: 'accounting', element: lazy_(() => import('@/features/seller/placeholders/AccountingPlaceholder')) },
-      { path: 'expenses', element: lazy_(() => import('@/features/seller/placeholders/ExpensesPlaceholder')) },
+      { path: 'accounting', element: lazy_(() => import('@/features/seller/finance/AccountingPage')) },
+      { path: 'expenses', element: lazy_(() => import('@/features/seller/finance/ExpensesPage')) },
     ],
   },
 
@@ -117,6 +117,8 @@ const router = createBrowserRouter([
       { path: 'orders', element: lazy_(() => import('@/features/buyer/orders/OrdersPage')) },
       { path: 'orders/:id', element: lazy_(() => import('@/features/buyer/orders/OrderDetailPage')) },
       { path: 'orders/:id/tracking', element: lazy_(() => import('@/features/buyer/orders/OrderTrackingPage')) },
+      { path: 'chat', element: lazy_(() => import('@/features/buyer/chat/BuyerChatPage')) },
+      { path: 'chat/:id', element: lazy_(() => import('@/features/buyer/chat/BuyerChatPage')) },
     ],
   },
 

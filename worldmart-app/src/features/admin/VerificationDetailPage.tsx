@@ -52,7 +52,7 @@ export default function VerificationDetailPage() {
       {feedback && <div className="auth-success-box" role="status">{feedback}</div>}
       {error && <div className="auth-error-summary" role="alert">{error}</div>}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-5)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--space-5)' }}>
         <section className="card" style={{ padding: 'var(--space-5)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-4)' }}>
             <h2 style={{ fontSize: 'var(--text-md)', margin: 0 }}>Business Details &amp; Documents</h2>

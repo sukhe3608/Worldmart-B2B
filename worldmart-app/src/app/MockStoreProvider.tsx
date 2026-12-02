@@ -87,6 +87,18 @@ export interface PurchaseRecord {
   status: 'recorded' | 'draft'
 }
 
+export interface ExpenseRecord {
+  id: string
+  category: string
+  date: string
+  amount: number // paise
+  vendor: string
+  paymentMethod: string
+  receiptName?: string
+  notes?: string
+  createdAt: string
+}
+
 export interface CartItem {
   productId: string
   sellerId: string
@@ -268,6 +280,41 @@ const INITIAL_PURCHASES: PurchaseRecord[] = [
   },
 ]
 
+const INITIAL_EXPENSES: ExpenseRecord[] = [
+  {
+    id: 'EXP-001',
+    category: 'Freight & Logistics',
+    date: '2026-11-24',
+    amount: 480000, // ₹4,800
+    vendor: 'SafeExpress B2B Cargo',
+    paymentMethod: 'NEFT / Bank Transfer',
+    receiptName: 'safeexpress-lr-8841.pdf',
+    notes: 'Surat to Ahmedabad dispatch freight',
+    createdAt: '2026-11-24T11:20:00Z',
+  },
+  {
+    id: 'EXP-002',
+    category: 'Packaging & Supplies',
+    date: '2026-11-21',
+    amount: 235000, // ₹2,350
+    vendor: 'Packwell Cartons Pvt Ltd',
+    paymentMethod: 'UPI',
+    receiptName: 'packwell-inv-412.pdf',
+    notes: '25 kg woven PP bags and strapping rolls',
+    createdAt: '2026-11-21T15:10:00Z',
+  },
+  {
+    id: 'EXP-003',
+    category: 'Warehouse & Utilities',
+    date: '2026-11-18',
+    amount: 320000, // ₹3,200
+    vendor: 'DGVCL Industrial Power',
+    paymentMethod: 'Corporate Card',
+    notes: 'GIDC Unit-14 monthly electricity bill',
+    createdAt: '2026-11-18T09:05:00Z',
+  },
+]
+
 const INITIAL_CART: CartItem[] = [
   {
     productId: 'P-001',
@@ -307,6 +354,7 @@ interface MockStoreCtx {
   sales: Sale[]
   shipments: Shipment[]
   purchases: PurchaseRecord[]
+  expenses: ExpenseRecord[]
   categories: Category[]
   rfqs: RFQ[]
   quotations: Quotation[]
@@ -328,15 +376,18 @@ interface MockStoreCtx {
   updateLeadFollowUp: (leadId: string, patch: Partial<PurchasedLeadRecord>) => void
   addParty: (p: Omit<Party, 'id' | 'createdAt'>) => Party
   updateParty: (id: string, patch: Partial<Party>) => void
-  sendChatMessage: (threadId: string, text: string, attachmentName?: string) => void
+  sendChatMessage: (threadId: string, text: string, attachmentName?: string, sender?: 'seller' | 'buyer') => void
   markChatRead: (threadId: string) => void
   createDocument: (doc: Omit<TradeDocument, 'id' | 'createdAt' | 'history'>) => TradeDocument
+  updateDocument: (id: string, patch: Partial<Pick<TradeDocument, 'lineItems' | 'paymentTerms' | 'deliveryTerms' | 'notes' | 'type'>>) => void
   updateDocumentStatus: (id: string, status: TradeDocument['status'], note?: string) => void
   updateOrderStatus: (orderId: string, status: OrderStatus, reason?: string) => void
   createShipmentForOrder: (orderId: string, carrier: string) => Shipment
   addShipmentEvent: (shipmentId: string, location: string, description: string, status?: Shipment['status']) => void
   convertOrderToSale: (orderId: string) => Sale | null
   addPurchase: (p: Omit<PurchaseRecord, 'id'>) => void
+  addExpense: (exp: Omit<ExpenseRecord, 'id' | 'createdAt'>) => ExpenseRecord
+  deleteExpense: (id: string) => void
   // Buyer & Admin helpers
   addToCart: (item: CartItem) => void
   updateCartQty: (productId: string, qty: number) => void
@@ -371,6 +422,7 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
   const [sales, setSales] = useState<Sale[]>(SALES)
   const [shipments, setShipments] = useState<Shipment[]>(SHIPMENTS)
   const [purchases, setPurchases] = useState<PurchaseRecord[]>(INITIAL_PURCHASES)
+  const [expenses, setExpenses] = useState<ExpenseRecord[]>(INITIAL_EXPENSES)
   const [categories, setCategories] = useState<Category[]>(CATEGORIES)
   const [rfqs, setRfqs] = useState<RFQ[]>(RFQS)
   const [quotations, setQuotations] = useState<Quotation[]>(QUOTATIONS)
@@ -605,10 +657,15 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
     setParties(prev => prev.map(p => (p.id === id ? { ...p, ...patch } : p)))
   }
 
-  function sendChatMessage(threadId: string, text: string, attachmentName?: string) {
+  function sendChatMessage(
+    threadId: string,
+    text: string,
+    attachmentName?: string,
+    sender: 'seller' | 'buyer' = 'seller',
+  ) {
     const msg: ChatMessage = {
       id: `MSG-${Date.now()}`,
-      sender: 'seller',
+      sender,
       text,
       attachmentName,
       status: 'sent',
@@ -634,6 +691,26 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
     }
     setDocuments(prev => [created, ...prev])
     return created
+  }
+
+  function updateDocument(
+    id: string,
+    patch: Partial<Pick<TradeDocument, 'lineItems' | 'paymentTerms' | 'deliveryTerms' | 'notes' | 'type'>>,
+  ) {
+    setDocuments(prev =>
+      prev.map(d =>
+        d.id === id
+          ? {
+              ...d,
+              ...patch,
+              history: [
+                ...d.history,
+                { at: new Date().toISOString(), actor: 'S-001', action: 'Edited document details' },
+              ],
+            }
+          : d
+      )
+    )
   }
 
   function updateDocumentStatus(id: string, status: TradeDocument['status'], note?: string) {
@@ -718,6 +795,20 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
 
   function addPurchase(p: Omit<PurchaseRecord, 'id'>) {
     setPurchases(prev => [{ ...p, id: `PUR-${String(prev.length + 1).padStart(3, '0')}` }, ...prev])
+  }
+
+  function addExpense(exp: Omit<ExpenseRecord, 'id' | 'createdAt'>): ExpenseRecord {
+    const created: ExpenseRecord = {
+      ...exp,
+      id: `EXP-${String(expenses.length + 1).padStart(3, '0')}`,
+      createdAt: new Date().toISOString(),
+    }
+    setExpenses(prev => [created, ...prev])
+    return created
+  }
+
+  function deleteExpense(id: string) {
+    setExpenses(prev => prev.filter(e => e.id !== id))
   }
 
   function addToCart(item: CartItem) {
@@ -872,6 +963,7 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
     setSales(SALES)
     setShipments(SHIPMENTS)
     setPurchases(INITIAL_PURCHASES)
+    setExpenses(INITIAL_EXPENSES)
     setCategories(CATEGORIES)
     setRfqs(RFQS)
     setQuotations(QUOTATIONS)
@@ -898,6 +990,7 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
         sales,
         shipments,
         purchases,
+        expenses,
         categories,
         rfqs,
         quotations,
@@ -920,12 +1013,15 @@ export function MockStoreProvider({ children }: { children: ReactNode }) {
         sendChatMessage,
         markChatRead,
         createDocument,
+        updateDocument,
         updateDocumentStatus,
         updateOrderStatus,
         createShipmentForOrder,
         addShipmentEvent,
         convertOrderToSale,
         addPurchase,
+        addExpense,
+        deleteExpense,
         addToCart,
         updateCartQty,
         removeFromCart,

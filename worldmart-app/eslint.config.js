@@ -24,7 +24,7 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true, allowExportNames: ['useDemoAuth', 'useMockStore', 'useTheme'] },
+        { allowConstantExport: true, allowExportNames: ['useDemoAuth', 'useMockStore', 'useTheme', 'useLanguage'] },
       ],
     },
   },

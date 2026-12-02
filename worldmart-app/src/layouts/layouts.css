@@ -136,7 +136,16 @@
 /* ── Mobile sidebar ── */
 @media (max-width: 768px) {
   .portal-topbar {
-    padding: 0 var(--space-4);
+    padding: 8px var(--space-3);
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .portal-topbar > div:last-child {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
   .portal-mobile-menu-btn {
     display: inline-flex;
@@ -175,7 +184,13 @@
     opacity: 1;
     pointer-events: auto;
   }
-  .portal-content { padding: var(--space-4); }
+  .portal-content { padding: var(--space-3); }
+}
+
+@media (max-width: 520px) {
+  .portal-topbar > div:first-child > span {
+    display: none;
+  }
 }
 
 /* ── Buyer Portal E-Commerce Top-Nav Shell ── */

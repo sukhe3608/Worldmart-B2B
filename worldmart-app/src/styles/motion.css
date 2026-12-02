@@ -67,16 +67,74 @@
   to   { opacity: 1; }
 }
 
-/* ── KPI card & interactive card hover (<= 2px lift) ── */
-.kpi-card.card-hover {
+/* ── KPI card & interactive card hover (<= 2px lift + top accent bar) ── */
+.kpi-card {
+  position: relative;
+  overflow: hidden;
   transition: transform var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out);
 }
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-green), var(--color-brass));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
 .kpi-card.card-hover:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-elevated);
-  border-color: rgba(47, 128, 104, 0.35);
+  border-color: rgba(47, 128, 104, 0.4);
+}
+.kpi-card.card-hover:hover::before {
+  transform: scaleX(1);
+}
+
+/* ── Language switcher active highlight ── */
+.wm-lang-toggle .is-active-lang {
+  color: var(--color-green);
+  font-weight: 900;
+}
+
+/* ── Polished card & invoice entrance + row hover ── */
+.card {
+  transition: box-shadow var(--duration-base) var(--ease-out),
+              border-color var(--duration-base) var(--ease-out);
+}
+.invoice-sheet {
+  animation: wm-fade-up 220ms var(--ease-out) both;
+}
+.invoice-table tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.invoice-table tbody tr:hover {
+  background-color: rgba(37, 107, 86, 0.05) !important;
+}
+
+/* ── Subtle sheen on primary buttons ── */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transition: left 420ms var(--ease-out);
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  left: 140%;
 }
 
 /* ── Table row & button press micro-feedback ── */
@@ -326,9 +384,14 @@
   .wm-confirm-flash,
   .kpi-value,
   .empty-state,
+  .invoice-sheet,
   .status-dot-pulse::after {
     animation: none !important;
     animation-delay: 0ms !important;
+  }
+  .btn-primary::after,
+  .kpi-card::before {
+    display: none !important;
   }
   .kpi-card.card-hover:hover,
   .btn:active:not(:disabled),

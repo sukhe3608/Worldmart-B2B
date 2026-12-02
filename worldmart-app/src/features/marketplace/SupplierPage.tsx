@@ -5,6 +5,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { formatINR } from '@/fixtures/seed'
 import PublicNav from '@/components/PublicNav'
+import PublicFooter from '@/components/PublicFooter'
 import { StatusBadge } from '@/components/PortalUI'
 
 const SUPPLIERS: Record<string, { name: string; city: string; type: string; about: string }> = {
@@ -84,6 +85,7 @@ export default function SupplierPage() {
           ))}
         </div>
       </div>
+      <PublicFooter />
     </div>
   )
 }

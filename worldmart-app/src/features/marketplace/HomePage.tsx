@@ -5,7 +5,9 @@
 import { useState, useRef, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTheme } from '@/app/ThemeProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
+import LanguageToggle from '@/components/LanguageToggle'
 import { CATEGORIES, PRODUCTS, LEADS, formatINR } from '@/fixtures/seed'
 import type { Role } from '@/domain/types'
 import {
@@ -29,6 +31,7 @@ const FEATURED_SUPPLIERS = [
 export default function HomePage() {
   useDocumentTitle('B2B Marketplace — Buy & Sell in Bulk')
   const { theme, toggle } = useTheme()
+  const { t } = useLanguage()
   const { switchRole } = useDemoAuth()
   const navigate = useNavigate()
 
@@ -172,7 +175,8 @@ export default function HomePage() {
           </form>
 
           <div className="navactions">
-            <Link to="/register" className="btn btn-ghost btn-sm">Sign in</Link>
+            <LanguageToggle />
+            <Link to="/register" className="btn btn-ghost btn-sm">{t('nav.signIn')}</Link>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
@@ -181,10 +185,10 @@ export default function HomePage() {
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
-              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              <span>{theme === 'dark' ? t('nav.light') : t('nav.dark')}</span>
             </button>
             <Link className="btn btn-primary btn-sm" to="/seller">
-              Sell on WorldMart
+              {t('home.sellOn')}
             </Link>
           </div>
         </header>
@@ -192,14 +196,14 @@ export default function HomePage() {
         <nav className="wrap subnav" aria-label="Marketplace sections">
           <a href="#categories">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <GridIcon size={14} /> Browse Categories
+              <GridIcon size={14} /> {t('home.browseCats')}
             </span>
           </a>
-          <a href="#products">Featured Products</a>
-          <a href="#leads">Buy Leads</a>
-          <a href="#suppliers">Verified Suppliers</a>
-          <a href="#buyers">Post Your Requirement</a>
-          <a href="#footer">Help &amp; Support</a>
+          <a href="#products">{t('home.featuredProducts')}</a>
+          <a href="#leads">{t('home.buyLeads')}</a>
+          <a href="#suppliers">{t('home.verifiedSuppliers')}</a>
+          <a href="#buyers">{t('home.postReq')}</a>
+          <a href="#footer">{t('home.helpSupport')}</a>
         </nav>
       </div>
 

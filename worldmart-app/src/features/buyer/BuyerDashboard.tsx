@@ -4,12 +4,14 @@
 // actions, followed by buyer RFQs, quotations, and active orders.
 // ============================================================
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { formatINR } from '@/fixtures/seed'
 import { PageHeader, StatusBadge, EntityChip, EmptyState } from '@/components/PortalUI'
 import { CategoryIcon, ProductArtwork } from '@/components/Icons'
+import HeroAdBanner from '@/features/marketplace/HeroAdBanner'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 const SELLER_NAMES: Record<string, string> = {
@@ -19,6 +21,8 @@ const SELLER_NAMES: Record<string, string> = {
 
 export default function BuyerDashboard() {
   useDocumentTitle('Buyer Storefront')
+  const navigate = useNavigate()
+  const { t } = useLanguage()
   const { currentUser, notifications } = useDemoAuth()
   const { products, categories, rfqs, quotations, cart, orders, addToCart } = useMockStore()
 
@@ -68,11 +72,11 @@ export default function BuyerDashboard() {
     <div>
       <PageHeader
         title={`Shop B2B Products, ${firstName}`}
-        subtitle="Browse verified wholesale listings, add directly to cart, or request bulk quotations."
+        subtitle={t('bd.subtitle')}
         actions={
           <>
-            <Link to="/buyer/rfqs/new" className="btn btn-secondary btn-sm">+ Post RFQ</Link>
-            <Link to="/buyer/cart" className="btn btn-primary btn-sm">View Cart ({cart.length})</Link>
+            <Link to="/buyer/rfqs/new" className="btn btn-secondary btn-sm">{t('bd.postRfq')}</Link>
+            <Link to="/buyer/cart" className="btn btn-primary btn-sm">{t('bd.viewCart')} ({cart.length})</Link>
           </>
         }
       />
@@ -85,6 +89,15 @@ export default function BuyerDashboard() {
           </Link>
         </div>
       )}
+
+      {/* Animated E-Commerce Advertisement Banner */}
+      <section className="ecom-banner-shell" style={{ marginBottom: 'var(--space-5)' }} aria-label="Featured B2B advertisements">
+        <HeroAdBanner
+          activeCategoryId={catFilter === 'all' ? null : catFilter}
+          onEnquire={productName => navigate(`/buyer/rfqs/new?product=${encodeURIComponent(productName)}`)}
+          onSelectCategory={catId => setCatFilter(prev => (prev === catId ? 'all' : catId))}
+        />
+      </section>
 
       {/* E-Commerce Category Filter Pills + Inline Filter */}
       <div
@@ -311,7 +324,7 @@ export default function BuyerDashboard() {
           </Link>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-5)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--space-5)' }}>
           <section className="card" style={{ padding: 'var(--space-5)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)' }}>
               <h3 style={{ fontSize: 'var(--text-md)', margin: 0 }}>Recent Quotations</h3>

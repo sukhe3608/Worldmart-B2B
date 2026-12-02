@@ -1,32 +1,35 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '@/app/ThemeProvider'
+import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
 import { MenuIcon, SunIcon, MoonIcon } from '@/components/Icons'
+import LanguageToggle from '@/components/LanguageToggle'
 import './layouts.css'
 
 const NAV_ITEMS = [
-  { to: '/seller', label: 'Dashboard', end: true },
-  { to: '/seller/wallet', label: 'Wallet' },
-  { to: '/seller/leads', label: 'Leads' },
-  { to: '/seller/inventory', label: 'Inventory' },
-  { to: '/seller/catalogues', label: 'Catalogues' },
-  { to: '/seller/stock', label: 'Stock' },
-  { to: '/seller/parties', label: 'Parties' },
-  { to: '/seller/chat', label: 'Chat' },
-  { to: '/seller/documents', label: 'Documents' },
-  { to: '/seller/orders', label: 'Orders' },
-  { to: '/seller/sales', label: 'Sales' },
-  { to: '/seller/logistics', label: 'Logistics' },
-  { to: '/seller/purchases', label: 'Purchases' },
-  { to: '/seller/accounting', label: 'Accounting (Future)' },
-  { to: '/seller/expenses', label: 'Expenses (Future)' },
+  { to: '/seller', key: 'seller.dashboard' as const, end: true },
+  { to: '/seller/wallet', key: 'seller.wallet' as const },
+  { to: '/seller/leads', key: 'seller.leads' as const },
+  { to: '/seller/inventory', key: 'seller.inventory' as const },
+  { to: '/seller/catalogues', key: 'seller.catalogues' as const },
+  { to: '/seller/stock', key: 'seller.stock' as const },
+  { to: '/seller/parties', key: 'seller.parties' as const },
+  { to: '/seller/chat', key: 'seller.chat' as const },
+  { to: '/seller/documents', key: 'seller.documents' as const },
+  { to: '/seller/orders', key: 'seller.orders' as const },
+  { to: '/seller/sales', key: 'seller.sales' as const },
+  { to: '/seller/logistics', key: 'seller.logistics' as const },
+  { to: '/seller/purchases', key: 'seller.purchases' as const },
+  { to: '/seller/accounting', key: 'seller.accounting' as const },
+  { to: '/seller/expenses', key: 'seller.expenses' as const },
 ]
 
 export default function SellerLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const { theme, toggle } = useTheme()
+  const { t } = useLanguage()
   const { currentUser, currentRole, signOut } = useDemoAuth()
   const { resetDemoFixtures } = useMockStore()
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -96,7 +99,7 @@ export default function SellerLayout({ children }: { children: ReactNode }) {
               className={({ isActive }) => `portal-nav-link${isActive ? ' active' : ''}`}
               onClick={() => setSidebarOpen(false)}
             >
-              {item.label}
+              {t(item.key)}
             </NavLink>
           ))}
         </div>
@@ -131,7 +134,8 @@ export default function SellerLayout({ children }: { children: ReactNode }) {
             </span>
           </div>
           <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
-            <Link to="/account" className="btn btn-ghost btn-sm">Account</Link>
+            <LanguageToggle />
+            <Link to="/account" className="btn btn-ghost btn-sm">{t('nav.account')}</Link>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
@@ -140,9 +144,9 @@ export default function SellerLayout({ children }: { children: ReactNode }) {
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {theme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              <span>{theme === 'dark' ? t('nav.light') : t('nav.dark')}</span>
             </button>
-            <Link to="/" className="btn btn-ghost btn-sm" onClick={signOut}>Exit</Link>
+            <Link to="/" className="btn btn-ghost btn-sm" onClick={signOut}>{t('nav.exit')}</Link>
           </div>
         </header>
         <main id="portal-content" className="portal-content">

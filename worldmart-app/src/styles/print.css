@@ -1,16 +1,20 @@
 /* ============================================================
    WorldMart Print Stylesheet
-   Applied when user triggers window.print() on document pages:
-   PI, PO, Invoices, Quotations, Shipment labels.
-   
-   Goals: clean black-on-white layout, no nav/chrome, page breaks.
+   Clean A4 commercial printing for Tax Invoices, PIs, POs,
+   Expense Vouchers, and Accounting Statements.
    ============================================================ */
 
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
 @media print {
-  /* ── Hide all navigation and app chrome ── */
+  /* ── Hide all navigation, app chrome, and screen-only controls ── */
   .portal-sidebar,
   .portal-sidebar-backdrop,
   .portal-topbar,
+  .buyer-header,
   .demo-banner,
   .skip-link,
   .btn,
@@ -18,44 +22,50 @@
   .kpi-grid,
   .wm-progress-bar,
   .portal-mobile-menu-btn,
+  .portal-page-header,
+  .screen-only,
+  .auth-success-box,
+  .auth-error-summary,
   [role="navigation"],
   [role="complementary"] {
     display: none !important;
   }
 
-  /* ── Reset layout to plain flow ── */
+  /* ── Reset layout to plain A4 flow ── */
   html, body {
-    background: #fff !important;
-    color: #111 !important;
-    font-size: 11pt;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
     font-family: 'Inter', Arial, sans-serif;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .portal-layout,
   .portal-main,
-  .portal-content {
+  .portal-content,
+  .buyer-shell,
+  .buyer-content,
+  .buyer-content-inner {
     display: block !important;
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
+    max-width: none !important;
     min-height: auto !important;
     box-shadow: none !important;
     border: none !important;
+    background: #ffffff !important;
   }
 
-  /* ── Page header stays visible and styled ── */
-  .page-header {
-    padding: 0 0 12pt !important;
-    border-bottom: 1.5pt solid #111 !important;
-    margin-bottom: 16pt !important;
+  .wm-route-enter {
+    animation: none !important;
+    transform: none !important;
   }
-  .page-header-title { font-size: 16pt; font-weight: 700; }
-  .page-header-subtitle { font-size: 10pt; color: #444; }
-  .page-header-actions { display: none !important; }
 
-  /* ── Cards become plain bordered boxes ── */
+  /* ── Cards become clean bordered boxes ── */
   .card {
-    border: 0.5pt solid #ccc !important;
+    border: 0.5pt solid #cccccc !important;
     box-shadow: none !important;
     break-inside: avoid;
     margin-bottom: 10pt;
@@ -69,83 +79,17 @@
   }
   .wm-table th,
   .wm-table td {
-    border: 0.5pt solid #ccc !important;
-    padding: 4pt 6pt;
+    border: 0.5pt solid #cccccc !important;
+    padding: 5pt 6pt;
   }
-  .wm-table thead { background: #f5f5f5 !important; }
+  .wm-table thead { background: #f4f6f8 !important; }
 
-  /* ── Status badges — print in greyscale ── */
-  .status-badge {
-    border: 0.5pt solid #666 !important;
-    background: transparent !important;
-    color: #111 !important;
-    padding: 1pt 4pt;
-    font-size: 8pt;
-    font-weight: 700;
-  }
-
-  /* ── Entity chips ── */
-  .entity-chip {
-    font-family: 'Courier New', monospace;
-    font-weight: 700;
-    background: transparent !important;
-    border: 0.5pt solid #999 !important;
-  }
-
-  /* ── Timeline ── */
-  .wm-timeline::before {
-    background: #ccc !important;
-  }
-  .wm-timeline-step {
-    background: #fff !important;
-    border: 0.5pt solid #ccc !important;
-    animation: none !important;
-    break-inside: avoid;
-  }
-  .wm-timeline-step.is-latest {
-    border-color: #333 !important;
-    background: #f9f9f9 !important;
-  }
-
-  /* ── Page breaks ── */
-  .print-page-break { page-break-before: always; }
-  .print-no-break    { break-inside: avoid; }
-
-  /* ── Force color printing off for backgrounds ── */
+  /* ── Force exact color printing for invoice headers & totals ── */
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* ── Show hidden print-only sections ── */
-  .print-only { display: block !important; }
-  .screen-only { display: none !important; }
-
-  /* ── Document letterhead / watermark area ── */
-  .print-letterhead {
-    display: flex !important;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-bottom: 12pt;
-    border-bottom: 2pt solid #111;
-    margin-bottom: 16pt;
-  }
-  .print-letterhead-brand {
-    font-size: 20pt;
-    font-weight: 900;
-    letter-spacing: -1pt;
-    color: #111;
-  }
-  .print-letterhead-brand span { color: #256B56; }
-  .print-letterhead-meta {
-    text-align: right;
-    font-size: 9pt;
-    color: #333;
-    line-height: 1.6;
-  }
-
-  /* ── Monochrome anchors in print ── */
-  a { color: #111 !important; text-decoration: none !important; }
+  a { color: #111111 !important; text-decoration: none !important; }
   a[href]::after { content: none; }
 }
-

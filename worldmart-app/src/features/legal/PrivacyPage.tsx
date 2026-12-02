@@ -4,6 +4,7 @@
 // ============================================================
 import { Link } from 'react-router-dom'
 import PublicNav from '@/components/PublicNav'
+import PublicFooter from '@/components/PublicFooter'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 const SECTIONS = [
@@ -78,6 +79,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </main>
+      <PublicFooter />
     </div>
   )
 }

@@ -60,7 +60,19 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-5)' }}>
+      {/* Verification Queue Status Bar */}
+      <section className="card" style={{ padding: 'var(--space-4) var(--space-5)', marginBottom: 'var(--space-5)' }} aria-label="KYC verification breakdown">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+          <strong style={{ fontSize: 'var(--text-sm)', color: 'var(--color-heading)' }}>Seller KYC Review Queue</strong>
+          <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap', fontSize: 'var(--text-xs)' }}>
+            <span className="badge badge-warning">Pending: {applications.filter(a => a.status === 'pending').length}</span>
+            <span className="badge badge-brass">More Info: {applications.filter(a => a.status === 'more_info_required').length}</span>
+            <span className="badge badge-green">Verified: {applications.filter(a => a.status === 'verified').length}</span>
+          </div>
+        </div>
+      </section>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--space-5)' }}>
         {/* Verification Queue Preview */}
         <section className="card" style={{ padding: 'var(--space-5)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)' }}>

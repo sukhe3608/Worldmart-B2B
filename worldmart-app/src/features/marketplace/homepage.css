@@ -1009,13 +1009,7 @@
   }
   .catpanel { display: none; }
   .catpanel.mobile-open { display: block; }
-  .hero-center { min-height: 360px; }
-  .ecom-banner { padding: 20px 18px 14px; }
-  .ecom-slide { grid-template-columns: 1fr; gap: 14px; }
-  .ecom-slide-visual { display: none; }
-  .ecom-arrow { width: 28px; height: 28px; top: auto; bottom: 54px; }
-  .ecom-arrow-prev { left: 10px; }
-  .ecom-arrow-next { right: 10px; }
+  .hero-center { min-height: 0; }
   .rfq-panel { display: flex !important; flex-direction: column; }
   .truststrip { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 14px; }
   .section { padding: 20px 0; }

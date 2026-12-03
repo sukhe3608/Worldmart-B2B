@@ -191,6 +191,12 @@
   .portal-topbar > div:first-child > span {
     display: none;
   }
+  .portal-topbar > div:last-child .btn-secondary span {
+    display: none;
+  }
+  .portal-topbar > div:last-child .btn-ghost:first-of-type {
+    display: none;
+  }
 }
 
 /* ── Buyer Portal E-Commerce Top-Nav Shell ── */

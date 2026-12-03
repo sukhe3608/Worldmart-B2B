@@ -7,6 +7,7 @@ import { useMockStore } from '@/app/MockStoreProvider'
 import { MenuIcon, SunIcon, MoonIcon, SearchIcon, CartIcon, HomeIcon, ChatBubbleIcon, PackageIcon, SlidersIcon, UserIcon } from '@/components/Icons'
 import LanguageToggle from '@/components/LanguageToggle'
 import MobileBottomNav from '@/components/MobileBottomNav'
+import { PortalFooter } from '@/components/PublicFooter'
 import './layouts.css'
 
 const NAV_ITEMS = [
@@ -202,6 +203,8 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
           )}
         </div>
       </main>
+
+      <PortalFooter />
 
       {canAccessBuyer && (
         <MobileBottomNav

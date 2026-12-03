@@ -7,6 +7,7 @@ import { useMockStore } from '@/app/MockStoreProvider'
 import { MenuIcon, SunIcon, MoonIcon, HomeIcon, CheckCircleIcon, GridIcon, TargetIcon, UserIcon } from '@/components/Icons'
 import LanguageToggle from '@/components/LanguageToggle'
 import MobileBottomNav from '@/components/MobileBottomNav'
+import { PortalFooter } from '@/components/PublicFooter'
 import './layouts.css'
 
 const NAV_ITEMS = [
@@ -201,6 +202,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             </div>
           )}
         </main>
+        <PortalFooter />
       </div>
 
       {isOwnerAdmin && (

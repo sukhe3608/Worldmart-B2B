@@ -17,6 +17,7 @@ import {
   CategoryIcon, ProductArtwork,
 } from '@/components/Icons'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import PublicFooter from '@/components/PublicFooter'
 import HeroAdBanner from './HeroAdBanner'
 import './homepage.css'
 
@@ -610,48 +611,7 @@ export default function HomePage() {
       </section>
 
       {/* 10. Footer */}
-      <footer className="footer" id="footer">
-        <div className="wrap">
-          <div className="footer-grid">
-            <div>
-              <div className="logo">
-                World<b>Mart</b>
-                <small>GLOBAL SOURCING NETWORK</small>
-              </div>
-              <p className="footer-desc">
-                A business-first marketplace to discover products, connect with suppliers and make sourcing simpler.
-              </p>
-            </div>
-            <div>
-              <h4>Buyers</h4>
-              <a href="#categories">Browse categories</a>
-              <Link to="/products">Featured products</Link>
-              <a href="#buyers">Post a requirement</a>
-              <Link to="/buyer">Buyer portal</Link>
-            </div>
-            <div>
-              <h4>Suppliers</h4>
-              <Link to="/products">Supplier directory</Link>
-              <Link to="/seller">Sell on WorldMart</Link>
-              <Link to="/account/business">Business profile</Link>
-              <Link to="/seller/leads">Buying leads</Link>
-            </div>
-            <div>
-              <h4>WorldMart</h4>
-              <Link to="/account">My Account</Link>
-              <Link to="/notifications">Notifications</Link>
-              <Link to="/register">Register / Sign in</Link>
-              <Link to="/terms">Terms &amp; Conditions</Link>
-              <Link to="/privacy">Privacy Policy</Link>
-              <Link to="/admin">Portal Owner Admin</Link>
-            </div>
-          </div>
-          <div className="copyright">
-            <span>© 2026 WorldMart. Frontend prototype demo.</span>
-            <span>Product listings, supplier profiles, verification badges and buying leads shown are illustrative synthetic fixtures.</span>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
 
       {/* Accessible Toast Live Region */}
       {toastMsg && (

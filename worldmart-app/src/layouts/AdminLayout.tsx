@@ -4,8 +4,9 @@ import { useTheme } from '@/app/ThemeProvider'
 import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
-import { MenuIcon, SunIcon, MoonIcon } from '@/components/Icons'
+import { MenuIcon, SunIcon, MoonIcon, HomeIcon, CheckCircleIcon, GridIcon, TargetIcon, UserIcon } from '@/components/Icons'
 import LanguageToggle from '@/components/LanguageToggle'
+import MobileBottomNav from '@/components/MobileBottomNav'
 import './layouts.css'
 
 const NAV_ITEMS = [
@@ -201,6 +202,18 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           )}
         </main>
       </div>
+
+      {isOwnerAdmin && (
+        <MobileBottomNav
+          items={[
+            { to: '/admin', label: t('admin.dashboard'), icon: <HomeIcon size={20} />, end: true },
+            { to: '/admin/verifications', label: t('admin.verifications'), icon: <CheckCircleIcon size={20} /> },
+            { to: '/admin/categories', label: t('admin.categories'), icon: <GridIcon size={20} /> },
+            { to: '/admin/leads', label: t('admin.leads'), icon: <TargetIcon size={20} /> },
+            { to: '/account', label: t('nav.account'), icon: <UserIcon size={20} /> },
+          ]}
+        />
+      )}
     </div>
   )
 }

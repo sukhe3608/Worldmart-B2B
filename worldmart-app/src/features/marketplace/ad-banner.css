@@ -367,56 +367,51 @@
     min-height: 0;
   }
   .ecom-banner {
-    padding: 18px 16px 14px;
+    padding: 14px 14px 12px;
   }
   .ecom-slide {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding-top: 2px;
+    gap: 10px;
+    padding-top: 0;
+    padding-bottom: 8px;
   }
-  .ecom-slide-visual {
-    order: -1;
-    justify-content: start;
+  .ecom-eyebrow-row {
+    padding-right: 68px;
   }
-  .ecom-visual-ring {
+  .ecom-offer-tag {
     display: none;
   }
-  .ecom-visual-card {
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    grid-template-areas:
-      "art cat"
-      "art foot";
-    align-items: center;
-    gap: 2px 12px;
-    padding: 10px 12px;
-    animation: none;
-  }
-  .ecom-visual-art {
-    grid-area: art;
-    width: 64px;
-    height: 54px;
-  }
-  .ecom-visual-cat {
-    grid-area: cat;
-    margin-bottom: 0;
-  }
-  .ecom-visual-foot {
-    grid-area: foot;
-    margin-top: 0;
+  .ecom-slide-visual {
+    display: none;
   }
   .ecom-headline {
-    font-size: 20px;
+    font-size: 19px;
+    line-height: 1.18;
+  }
+  .ecom-desc {
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ecom-price {
+    font-size: 18px;
+  }
+  .ecom-cta-row {
+    margin-top: 4px;
+    gap: 8px;
   }
   .ecom-cta-row .btn {
     flex: 1;
-    min-width: 130px;
+    min-width: 120px;
+    padding: 9px 12px;
+    font-size: 12px;
   }
   .ecom-arrow {
     width: 28px;
     height: 28px;
-    top: 16px;
+    top: 12px;
     transform: none;
   }
   .ecom-arrow:hover {
@@ -424,10 +419,10 @@
   }
   .ecom-arrow-prev {
     left: auto;
-    right: 48px;
+    right: 46px;
   }
   .ecom-arrow-next {
-    right: 14px;
+    right: 12px;
   }
 }
 

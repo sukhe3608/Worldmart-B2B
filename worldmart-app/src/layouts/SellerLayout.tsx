@@ -4,8 +4,9 @@ import { useTheme } from '@/app/ThemeProvider'
 import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
-import { MenuIcon, SunIcon, MoonIcon } from '@/components/Icons'
+import { MenuIcon, SunIcon, MoonIcon, HomeIcon, TargetIcon, ChatBubbleIcon, PackageIcon, SlidersIcon } from '@/components/Icons'
 import LanguageToggle from '@/components/LanguageToggle'
+import MobileBottomNav from '@/components/MobileBottomNav'
 import './layouts.css'
 
 const NAV_ITEMS = [
@@ -185,6 +186,18 @@ export default function SellerLayout({ children }: { children: ReactNode }) {
           )}
         </main>
       </div>
+
+      {canAccessSeller && (
+        <MobileBottomNav
+          items={[
+            { to: '/seller', label: t('seller.dashboard'), icon: <HomeIcon size={20} />, end: true },
+            { to: '/seller/leads', label: t('seller.leads'), icon: <TargetIcon size={20} /> },
+            { to: '/seller/chat', label: t('seller.chat'), icon: <ChatBubbleIcon size={20} /> },
+            { to: '/seller/documents', label: t('seller.documents'), icon: <SlidersIcon size={20} /> },
+            { to: '/seller/orders', label: t('seller.orders'), icon: <PackageIcon size={20} /> },
+          ]}
+        />
+      )}
     </div>
   )
 }

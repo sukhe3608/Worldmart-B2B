@@ -4,8 +4,9 @@ import { useTheme } from '@/app/ThemeProvider'
 import { useLanguage } from '@/app/LanguageProvider'
 import { useDemoAuth } from '@/app/DemoAuthProvider'
 import { useMockStore } from '@/app/MockStoreProvider'
-import { MenuIcon, SunIcon, MoonIcon, SearchIcon, CartIcon } from '@/components/Icons'
+import { MenuIcon, SunIcon, MoonIcon, SearchIcon, CartIcon, HomeIcon, ChatBubbleIcon, PackageIcon, SlidersIcon, UserIcon } from '@/components/Icons'
 import LanguageToggle from '@/components/LanguageToggle'
+import MobileBottomNav from '@/components/MobileBottomNav'
 import './layouts.css'
 
 const NAV_ITEMS = [
@@ -201,6 +202,18 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
           )}
         </div>
       </main>
+
+      {canAccessBuyer && (
+        <MobileBottomNav
+          items={[
+            { to: '/buyer', label: t('buyer.shop'), icon: <HomeIcon size={20} />, end: true },
+            { to: '/buyer/rfqs', label: 'RFQs', icon: <SlidersIcon size={20} /> },
+            { to: '/buyer/chat', label: t('buyer.messages'), icon: <ChatBubbleIcon size={20} /> },
+            { to: '/buyer/orders', label: t('buyer.orders'), icon: <PackageIcon size={20} /> },
+            { to: '/account', label: t('nav.account'), icon: <UserIcon size={20} /> },
+          ]}
+        />
+      )}
     </div>
   )
 }

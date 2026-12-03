@@ -116,6 +116,42 @@ export const CartIcon = (p: IconProps) => (
   </BaseIcon>
 )
 
+export const HomeIcon = (p: IconProps) => (
+  <BaseIcon {...p}>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9.5V20h14V9.5" />
+    <path d="M10 20v-5h4v5" />
+  </BaseIcon>
+)
+
+export const UserIcon = (p: IconProps) => (
+  <BaseIcon {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 20c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5" />
+  </BaseIcon>
+)
+
+export const ChatBubbleIcon = (p: IconProps) => (
+  <BaseIcon {...p}>
+    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20.5l1.5-4.7A8.5 8.5 0 1 1 21 11.5z" />
+  </BaseIcon>
+)
+
+export const PackageIcon = (p: IconProps) => (
+  <BaseIcon {...p}>
+    <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z" />
+    <path d="m3 7 9 5 9-5M12 22V12" />
+  </BaseIcon>
+)
+
+export const SlidersIcon = (p: IconProps) => (
+  <BaseIcon {...p}>
+    <path d="M4 8h16M4 16h16" />
+    <circle cx="9" cy="8" r="2.2" fill="var(--color-surface, #fff)" />
+    <circle cx="15" cy="16" r="2.2" fill="var(--color-surface, #fff)" />
+  </BaseIcon>
+)
+
 // ── Category SVG Icons ──────────────────────────────────────
 export function CategoryIcon({ categoryId, size = 18 }: { categoryId: string; size?: number }) {
   switch (categoryId) {

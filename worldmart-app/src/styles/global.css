@@ -38,6 +38,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background: var(--color-green-soft);
+  color: var(--color-heading);
+}
+
 /* ── Focus ── */
 :focus-visible {
   outline: 2px solid var(--color-green);

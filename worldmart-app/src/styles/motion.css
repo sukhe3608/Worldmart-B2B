@@ -241,18 +241,39 @@
   to   { background-position: -200% 0; }
 }
 
-/* ── Staggered list entry for tables & card lists ── */
+/* ── Staggered list & grid entry for tables, KPIs & cards ── */
 /* Apply .wm-list-enter to <tbody> or card container. Children get delay. */
-.wm-list-enter > * {
-  animation: wm-fade-up 180ms var(--ease-out) both;
+.wm-list-enter > *,
+.wm-grid-enter > *,
+.kpi-grid > * {
+  animation: wm-fade-up 200ms var(--ease-out) both;
 }
-.wm-list-enter > *:nth-child(1)  { animation-delay:   0ms; }
-.wm-list-enter > *:nth-child(2)  { animation-delay:  40ms; }
-.wm-list-enter > *:nth-child(3)  { animation-delay:  80ms; }
-.wm-list-enter > *:nth-child(4)  { animation-delay: 120ms; }
-.wm-list-enter > *:nth-child(5)  { animation-delay: 160ms; }
-.wm-list-enter > *:nth-child(6)  { animation-delay: 200ms; }
-.wm-list-enter > *:nth-child(n+7){ animation-delay: 240ms; }
+.wm-list-enter > *:nth-child(1),
+.wm-grid-enter > *:nth-child(1),
+.kpi-grid > *:nth-child(1)  { animation-delay:   0ms; }
+.wm-list-enter > *:nth-child(2),
+.wm-grid-enter > *:nth-child(2),
+.kpi-grid > *:nth-child(2)  { animation-delay:  35ms; }
+.wm-list-enter > *:nth-child(3),
+.wm-grid-enter > *:nth-child(3),
+.kpi-grid > *:nth-child(3)  { animation-delay:  70ms; }
+.wm-list-enter > *:nth-child(4),
+.wm-grid-enter > *:nth-child(4),
+.kpi-grid > *:nth-child(4)  { animation-delay: 105ms; }
+.wm-list-enter > *:nth-child(5),
+.wm-grid-enter > *:nth-child(5),
+.kpi-grid > *:nth-child(5)  { animation-delay: 140ms; }
+.wm-list-enter > *:nth-child(6),
+.wm-grid-enter > *:nth-child(6),
+.kpi-grid > *:nth-child(6)  { animation-delay: 175ms; }
+.wm-list-enter > *:nth-child(n+7),
+.wm-grid-enter > *:nth-child(n+7),
+.kpi-grid > *:nth-child(n+7){ animation-delay: 210ms; }
+
+/* ── Auth & Account card entrance ── */
+.auth-card {
+  animation: wm-fade-up 220ms var(--ease-out) both;
+}
 
 /* ── Notification badge bounce (unread count) ── */
 .notif-badge {
@@ -374,11 +395,14 @@
 /* ── Respect reduced motion everywhere ── */
 @media (prefers-reduced-motion: reduce) {
   .wm-route-enter,
+  .auth-card,
   .auth-success-box,
   .auth-error-summary,
   .wm-modal-backdrop,
   .wm-timeline-step,
   .wm-list-enter > *,
+  .wm-grid-enter > *,
+  .kpi-grid > *,
   .wm-progress-bar,
   .notif-badge,
   .wm-confirm-flash,

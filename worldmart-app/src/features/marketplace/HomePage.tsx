@@ -434,7 +434,7 @@ export default function HomePage() {
           <Link className="view-all" to="/products">View all categories →</Link>
         </div>
 
-        <div className="category-grid">
+        <div className="category-grid wm-grid-enter">
           {CATEGORIES.slice(0, 6).map(cat => (
             <button
               key={cat.id}
@@ -492,7 +492,7 @@ export default function HomePage() {
               </button>
             </div>
           ) : (
-            <div key={activeCategoryId ?? 'all'} className="products-grid wm-route-enter">
+            <div key={activeCategoryId ?? 'all'} className="products-grid wm-grid-enter">
               {visibleProducts.map(product => {
                 const seller = FEATURED_SUPPLIERS.find(s => s.id === product.sellerId) ?? FEATURED_SUPPLIERS[0]
                 return (
@@ -577,7 +577,7 @@ export default function HomePage() {
           <Link className="view-all" to="/products">Find more suppliers →</Link>
         </div>
 
-        <div className="supplier-grid">
+        <div className="supplier-grid wm-grid-enter">
           {FEATURED_SUPPLIERS.map(sup => (
             <div key={sup.id} className="supplier-card">
               <div className="supplier-logo" aria-hidden="true">{sup.initials}</div>

@@ -71,12 +71,13 @@
   flex: 1;
   overflow: hidden;
   background: var(--color-surface);
+  box-shadow: var(--skeuo-inset);
   transition: border-color var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out);
 }
 .navsearch:focus-within {
   border-color: var(--color-green);
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--skeuo-inset), var(--focus-ring);
 }
 .navsearch select {
   border: none;
@@ -161,10 +162,10 @@
 
 /* ── Category panel (left) ── */
 .catpanel {
-  background: var(--color-surface);
+  background: var(--skeuo-surface-grad);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--skeuo-highlight), var(--shadow-card);
   padding: 14px 0;
 }
 .panel-title {
@@ -293,10 +294,10 @@
 
 /* ── RFQ panel (right) ── */
 .rfq-panel {
-  background: var(--color-surface);
+  background: var(--skeuo-surface-grad);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--skeuo-highlight), var(--shadow-card);
   padding: 18px 17px;
   display: flex;
   flex-direction: column;
@@ -375,11 +376,12 @@
 }
 .category-card {
   min-width: 0;
-  background: var(--color-surface);
+  background: var(--skeuo-surface-grad);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 14px 12px;
   cursor: pointer;
+  box-shadow: var(--skeuo-highlight), var(--shadow-card);
   transition: transform var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out);
@@ -429,10 +431,11 @@
 }
 .product-card {
   min-width: 0;
-  background: var(--color-surface);
+  background: var(--skeuo-surface-grad);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 11px;
+  box-shadow: var(--skeuo-highlight), var(--shadow-card);
   transition: transform var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out);
   display: flex;
@@ -449,6 +452,7 @@
   height: 140px;
   border-radius: var(--radius-md);
   background: var(--color-surface-soft);
+  box-shadow: var(--skeuo-inset);
   display: grid;
   place-items: center;
   position: relative;
@@ -488,10 +492,10 @@
 
 /* ── Buying leads sidebar ── */
 .leads-sidebar {
-  background: var(--color-surface);
+  background: var(--skeuo-surface-grad);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--skeuo-highlight), var(--shadow-card);
   padding: 16px;
   height: fit-content;
 }
@@ -522,12 +526,13 @@
 }
 .supplier-card {
   min-width: 0;
-  background: var(--color-surface);
+  background: var(--skeuo-surface-grad);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 15px;
   display: flex;
   gap: 12px;
+  box-shadow: var(--skeuo-highlight), var(--shadow-card);
   transition: transform var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out);
   text-decoration: none;

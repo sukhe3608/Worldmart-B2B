@@ -31,8 +31,15 @@
 
   /* ── Borders & Shadows ── */
   --color-border:      #E4E6E2;
-  --shadow-card:       0 4px 15px rgba(20, 43, 69, 0.035);
-  --shadow-elevated:   0 14px 38px rgba(31, 52, 74, 0.09);
+  --shadow-card:       0 4px 15px rgba(20, 43, 69, 0.045), 0 1px 2px rgba(20, 43, 69, 0.04);
+  --shadow-elevated:   0 14px 38px rgba(31, 52, 74, 0.11), 0 3px 8px rgba(20, 43, 69, 0.06);
+
+  /* ── Skeuomorphic Tactile Tokens ── */
+  --skeuo-highlight:   inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --skeuo-inset:       inset 0 2px 4px rgba(20, 43, 69, 0.08), inset 0 1px 1px rgba(20, 43, 69, 0.05);
+  --skeuo-surface-grad: linear-gradient(180deg, #FFFFFF 0%, #F9F8F4 100%);
+  --skeuo-btn-primary: linear-gradient(180deg, #2D7C64 0%, #205B49 100%);
+  --skeuo-btn-secondary: linear-gradient(180deg, #FFFFFF 0%, #F2F1EC 100%);
 
   /* ── Status colors ── */
   --color-success:     #2F8068;
@@ -113,8 +120,15 @@
   --color-brass:       #D0AD76;
 
   --color-border:      #34434D;
-  --shadow-card:       0 4px 15px rgba(0, 0, 0, 0.2);
-  --shadow-elevated:   0 14px 38px rgba(0, 0, 0, 0.28);
+  --shadow-card:       0 4px 15px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-elevated:   0 14px 38px rgba(0, 0, 0, 0.32), 0 3px 8px rgba(0, 0, 0, 0.22);
+
+  /* ── Skeuomorphic Tactile Tokens (Dark) ── */
+  --skeuo-highlight:   inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --skeuo-inset:       inset 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(0, 0, 0, 0.2);
+  --skeuo-surface-grad: linear-gradient(180deg, #21303D 0%, #192530 100%);
+  --skeuo-btn-primary: linear-gradient(180deg, #82C2A6 0%, #63A387 100%);
+  --skeuo-btn-secondary: linear-gradient(180deg, #243442 0%, #1B2833 100%);
 
   --color-hero-bg:     #172635;
   --color-hero-text:   #DFE8EC;
